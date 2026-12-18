@@ -1,0 +1,25 @@
+name: embedding evaluation
+
+# Downloads the bge-small embedding model (~130 MB) and evaluates keyword,
+# semantic and hybrid retrieval on the sample corpus. Runs on demand and
+# whenever retrieval code changes.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "src/notes_assistant/retrieval.py"
+      - "src/notes_assistant/evaluate.py"
+      - "evaluation/**"
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dense]"
+      - name: Evaluate BM25, dense and hybrid retrieval
+        run: python -m notes_assistant.evaluate --retrievers bm25 dense hybrid | tee -a "$GITHUB_STEP_SUMMARY"
