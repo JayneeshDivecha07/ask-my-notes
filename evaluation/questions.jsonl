@@ -1,0 +1,42 @@
+{"question": "How many spaces should I use for each level of indentation?", "source": "pep-0008.rst"}
+{"question": "What is the recommended maximum length of a line of code?", "source": "pep-0008.rst"}
+{"question": "Should I compare to None using == or is?", "source": "pep-0008.rst"}
+{"question": "How should constants be named?", "source": "pep-0008.rst"}
+{"question": "Is it better for errors to pass silently?", "source": "pep-0020.rst"}
+{"question": "What does the guidance say about there being one obvious way to do something?", "source": "pep-0020.rst"}
+{"question": "Should a one-line docstring use triple quotes?", "source": "pep-0257.rst"}
+{"question": "How should a multi-line function docstring be laid out?", "source": "pep-0257.rst"}
+{"question": "Why was the @ symbol chosen for wrapping a function with another function?", "source": "pep-0318.rst"}
+{"question": "What problem did staticmethod and classmethod syntax have before the new syntax?", "source": "pep-0318.rst"}
+{"question": "How can I import many names from a module across several lines using parentheses?", "source": "pep-0328.rst"}
+{"question": "What does a leading dot mean in an import?", "source": "pep-0328.rst"}
+{"question": "Which methods must a context manager define?", "source": "pep-0343.rst"}
+{"question": "How do I make sure a file or lock is released even if an exception happens?", "source": "pep-0343.rst"}
+{"question": "What is the pyvenv.cfg file used for?", "source": "pep-0405.rst"}
+{"question": "How do I create an isolated environment with its own installed packages?", "source": "pep-0405.rst"}
+{"question": "Can two members of an enumeration have the same value?", "source": "pep-0435.rst"}
+{"question": "How do I iterate over the members of an enumeration?", "source": "pep-0435.rst"}
+{"question": "Are type hints checked when the program runs?", "source": "pep-0484.rst"}
+{"question": "How do I say that a function argument may be None as well as an int?", "source": "pep-0484.rst"}
+{"question": "What does a stub file contain?", "source": "pep-0484.rst"}
+{"question": "What is the difference between a generator-based coroutine and a native coroutine?", "source": "pep-0492.rst"}
+{"question": "How do I loop over an asynchronous iterator?", "source": "pep-0492.rst"}
+{"question": "How do I put the value of a variable directly inside a string?", "source": "pep-0498.rst"}
+{"question": "Can I use a format specifier like decimal places inside an f-string?", "source": "pep-0498.rst"}
+{"question": "How do I declare the type of a class attribute without assigning a value?", "source": "pep-0526.rst"}
+{"question": "What does ClassVar indicate?", "source": "pep-0526.rst"}
+{"question": "How do I automatically generate __init__ and __repr__ for a class that just stores fields?", "source": "pep-0557.rst"}
+{"question": "What does frozen=True do?", "source": "pep-0557.rst"}
+{"question": "How can I assign to a variable inside a while loop condition?", "source": "pep-0572.rst"}
+{"question": "Why are unparenthesized assignment expressions not allowed at the top level of an expression statement?", "source": "pep-0572.rst"}
+{"question": "What happens when the iterables passed to zip have different lengths and strict is set?", "source": "pep-0618.rst"}
+{"question": "How do I check that a value has a particular shape and pull out its parts in one statement?", "source": "pep-0634.rst"}
+{"question": "What does the wildcard pattern _ match?", "source": "pep-0634.rst"}
+{"question": "How do I declare a generic class with a type parameter using the new bracket syntax?", "source": "pep-0695.rst"}
+{"question": "What does the type statement create?", "source": "pep-0695.rst"}
+{"question": "Why does the global interpreter lock prevent threads from using multiple CPU cores?", "source": "pep-0703.rst"}
+{"question": "How does reference counting work when the GIL is disabled?", "source": "pep-0703.rst"}
+{"question": "Where are a function's annotations stored at runtime?", "source": "pep-3107.rst"}
+{"question": "What arguments does a web application callable receive from the server?", "source": "pep-3333.rst"}
+{"question": "What is start_response used for?", "source": "pep-3333.rst"}
+{"question": "Can a web server and an application framework written by different people work together?", "source": "pep-3333.rst"}
