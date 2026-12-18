@@ -7,7 +7,7 @@ to contain the answer, then have a language model (Claude) answer *only* from
 those passages, with citations.
 
 ```
-$ notes ask ./CO2101-notes "What is the worst-case time of quicksort?"
+$ notes ask ./algorithms-notes "What is the worst-case time of quicksort?"
 Quicksort is O(n²) in the worst case, when the pivot is always the smallest or largest element.
 
 Sources:
