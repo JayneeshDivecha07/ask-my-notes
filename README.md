@@ -39,10 +39,14 @@ deliberately avoid the document's own wording.
 | Retriever | hit@1 | hit@5 | MRR |
 |:--|--:|--:|--:|
 | BM25 (keyword) | 0.81 | 0.95 | 0.86 |
+| Semantic (bge-small embeddings) | 0.79 | 0.98 | 0.86 |
+| **Hybrid (reciprocal rank fusion)** | **0.86** | **0.98** | **0.90** |
 
-So for 95% of questions a passage from the right document is in the top 5,
-which is what gets passed to Claude. Looking at the misses explains why
-semantic search is worth adding:
+Neither keyword nor semantic search wins outright: semantic search finds
+more right documents somewhere in the top 5, keyword search ranks more of
+them first. Fusing the two beats both on every measure, putting the right
+document first for 86% of questions and in the top 5 (what Claude sees) for
+98%. The BM25 misses show why the two complement each other:
 
 - *"Should I compare to None using == or is?"* fails because `is` is a stop
   word and `==` isn't a word at all, so the question's key terms vanish.
@@ -50,16 +54,16 @@ semantic search is worth adding:
   in one statement?"* describes pattern matching without using the words
   "pattern" or "match", so keyword search has nothing to go on.
 
-Reproduce with `python -m notes_assistant.evaluate`. CI runs it on every push.
+Reproduce with `python -m notes_assistant.evaluate --retrievers bm25 dense hybrid`.
+CI runs the BM25 evaluation on every push, and the
+[embedding evaluation workflow](.github/workflows/embedding-eval.yml) runs all
+three whenever retrieval code changes.
 
 ## Status
 
-- **Working and tested:** loading, chunking, BM25, the evaluation, `notes search`.
-- **Built and unit-tested, not yet measured on real embeddings:** semantic and
-  hybrid search. They are tested with a stand-in embedding function; the real
-  model couldn't be downloaded in the environment this was built in. Run
-  `python -m notes_assistant.evaluate --retrievers bm25 dense hybrid` to add
-  their rows to the table.
+- **Working and tested:** loading, chunking, BM25, semantic and hybrid
+  search (measured above with the real embedding model in GitHub Actions),
+  the evaluation, `notes search`.
 - **Built and tested against the real Anthropic SDK with a mocked network
   layer:** `notes ask`. Running it for real needs Claude API access
   (`ant auth login` or `ANTHROPIC_API_KEY`), which is billed per use.
